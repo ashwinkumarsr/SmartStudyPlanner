@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Study Planner</title><link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body><main class="wrap">
+<header><div><p class="eyebrow">STUDENT PRODUCTIVITY</p><h1>Smart Study Planner</h1><p class="muted">Plan your work. Track your progress. Stay consistent.</p></div><a class="button secondary" href="/coach">AI Study Coach</a></header>
+<div th:if="${message}" class="notice" th:text="${message}"></div>
+<section class="stats"><div class="stat"><span>Pending</span><strong th:text="${pending}">0</strong></div><div class="stat"><span>Completed</span><strong th:text="${completed}">0</strong></div><div class="stat"><span>Total tasks</span><strong th:text="${pending + completed}">0</strong></div></section>
+<section class="panel"><h2>Add a study task</h2><form action="/tasks" method="post" class="task-form">
+<input name="title" placeholder="Task title (e.g. Java arrays)" required maxlength="120">
+<input name="subject" placeholder="Subject (e.g. Java)" maxlength="60">
+<input name="dueDate" type="date">
+<button class="button" type="submit">Add task</button></form></section>
+<section class="panel"><h2>Your tasks</h2><p class="muted" th:if="${#lists.isEmpty(tasks)}">No tasks yet. Add your first study task above.</p>
+<div class="task" th:each="task : ${tasks}">
+<div class="task-info"><strong th:text="${task.title}" th:classappend="${task.completed} ? ' done' : ''">Task</strong><small><span th:text="${task.subject}">Subject</span><span th:if="${task.dueDate != null}"> · Due <span th:text="${task.dueDate}"></span></span></small></div>
+<div class="actions"><form th:action="@{/tasks/{id}/toggle(id=${task.id})}" method="post"><button class="small" type="submit" th:text="${task.completed} ? 'Undo' : 'Complete'">Complete</button></form><form th:action="@{/tasks/{id}/delete(id=${task.id})}" method="post"><button class="small danger" type="submit">Delete</button></form></div>
+</div></section><footer>Built with Java · Spring Boot · Spring Data JPA · H2 · Thymeleaf</footer>
+</main></body></html>

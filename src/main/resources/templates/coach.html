@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Study Coach</title><link rel="stylesheet" th:href="@{/style.css}"></head>
+<body><main class="wrap narrow"><a href="/" class="back">← Dashboard</a><p class="eyebrow">PERSONAL STUDY ASSISTANT</p><h1>Study Coach</h1><p class="muted">Generate a simple, structured study plan for a subject.</p>
+<section class="panel"><form action="/coach" method="post" class="coach-form"><label>Subject<input name="subject" placeholder="Java programming" required></label><label>Hours per day<input name="hours" type="number" min="1" max="12" value="2" required></label><label>Number of days<input name="days" type="number" min="1" max="30" value="7" required></label><button class="button" type="submit">Generate plan</button></form></section>
+<section class="panel" th:if="${plan != null}"><h2 th:text="'Your plan for ' + ${subject}">Your plan</h2><pre th:text="${plan}"></pre><p class="muted">This starter version uses an offline rule-based coach. You can extend it with a generative AI API.</p></section>
+</main></body></html>
